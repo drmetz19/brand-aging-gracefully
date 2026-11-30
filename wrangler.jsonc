@@ -1,0 +1,15 @@
+{
+  // Static site on Cloudflare Workers (static assets only, no Worker script).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aging-gracefully-blueprint",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  // Final address. Wrangler creates the DNS record on deploy (zone already on Cloudflare).
+  "routes": [{ "pattern": "ebook.aginggracefully.online", "custom_domain": true }],
+  "assets": {
+    "directory": ".",
+    // /akses serves akses.html, like Vercel's cleanUrls.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
